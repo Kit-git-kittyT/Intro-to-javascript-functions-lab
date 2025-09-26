@@ -51,7 +51,7 @@ Example: isCharAVowel('a') should return true.
 Complete the exercise in the space below:
 */
 function isCharAVowel(vowel) {
-    if (vowel= 'a' || 'e' || 'i' || 'o' || 'u')
+    if (vowel=== 'a' || 'e' || 'i' || 'o' || 'u')
      {
          return `true;`
     }
@@ -110,8 +110,16 @@ Example: maxOfThree(17, 4, 9) should return 17.
 Complete the exercise in the space below:
 */
 
-
-
+const maxOfThree = function(num1, num2, num3) {
+    if(num1 > num2 && num1 > num3) {
+        return num1;
+    }
+    else if(num2 > num1 && num2 > num3) {
+        return num2;
+    } else {
+    return num3}
+}
+console.log('Exercise & Results:', maxOfThree(5, 10, 8));
 /*
 Exercise 7: calculateTip()
 
@@ -130,3 +138,68 @@ function calculateTip (billAmount, tipPercentage) {
 }
 
 console.log('Exercise 7 Result:', calculateTip(50, 20));
+
+/*
+Exercise 8: convertTemperature()
+
+Write a function named convertTemperature. 
+It takes two arguments: a temperature and a string representing the 
+scale ('C' for Celsius, 'F' for Fahrenheit). 
+Convert the temperature to the other scale.
+
+Example: convertTemperature(32, 'C') should return 89.6 (Fahrenheit).
+Example: convertTemperature(32, 'F') should return 0 (Celsius).
+
+Complete the exercise in the space below:
+*/
+
+const convertTemperature = function(temperature, scale) {
+    if(scale === 'C') {
+        return (temperature * 9 / 5) + 32;
+         } else if (scale === 'F') {
+                return(temperature - 32) * 5 / 9
+        } else {
+            return `invalid scale`
+        }     
+}
+console.log('Exercise 8 Result:', convertTemperature(32, "C"));
+console.log('Exercise 8 Result:', convertTemperature(32, "F"));
+
+/*
+Exercise 9: basicCalculator()
+
+Create a function named basicCalculator. 
+It should take three arguments: two numbers and a string representing 
+an operation ('add', 'subtract', 'multiply', 'divide'). 
+Perform the provided operation on the two numbers. 
+In operations where the order of numbers is important, 
+treat the first parameter as the first operand and the 
+second parameter as the second operand.
+
+Example: basicCalculator(10, 5, 'subtract') should return 5.
+
+Complete the exercise in the space below:
+*/
+
+function basicCalculator(num1, num2, operation) {
+    switch (operation) {
+        case 'add':
+            return num1 + num2;
+        case 'substract':
+             return num1 - num2;
+        case 'multiply':
+            return num1 * num2;
+        case 'divide':
+            if (num2 !== 0) {
+            return num1 / num2;
+    }
+    return 'Error: Division by zero';
+default:
+    return 'Invalid operations. Please use "add", "substract", "multipl"; or "divide".';
+    }
+}
+
+console.log('Exercise 9 Result:', basicCalculator(10, 5, "subtract"));
+console.log('Exercise 9 Result:', basicCalculator(10, 5, "add"));
+console.log('Exercise 9 Result:', basicCalculator(10, 5, "multiply"));
+console.log('Exercise 9 Result:', basicCalculator(10, 5, "divide"));
